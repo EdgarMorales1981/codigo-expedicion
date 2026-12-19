@@ -1,0 +1,13 @@
+.team{display:grid;grid-template-columns:4fr 5fr;gap:clamp(2rem,6vw,6rem);padding-block:clamp(3rem,6vw,6rem);border-bottom:1px solid var(--line)}
+.team h2{margin-bottom:2rem}
+.team p{margin-top:.75rem}
+.team .btn{width:fit-content;margin-top:1.5rem}
+.voice{margin:1.5rem 0 1rem;border-left:3px solid var(--blue);padding-left:1rem}
+.team small{display:block;color:var(--blue);line-height:1.5}
+.voice small{margin-top:.4rem}
+.credentials p{font-size:.9rem;margin-bottom:1rem}
+.credentials a{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:.72rem 0;line-height:1.4;font-size:.95rem}
+.credentials b,.credentials a:hover{color:var(--blue)}
+.credentials em{font:700 .76rem Inter,sans-serif;color:#ffda85;background:#352e20;border-radius:5px;padding:.15rem .45rem;white-space:nowrap}
+@media(max-width:850px){.team{grid-template-columns:1fr}}
+@media(min-width:796px) and (max-width:1140px){.top{gap:.6rem}nav#links{gap:1rem;font-size:.86rem;white-space:nowrap}}
