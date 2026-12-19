@@ -11,3 +11,8 @@
 .credentials em{font:700 .76rem Inter,sans-serif;color:#ffda85;background:#352e20;border-radius:5px;padding:.15rem .45rem;white-space:nowrap}
 @media(max-width:850px){.team{grid-template-columns:1fr}}
 @media(min-width:796px) and (max-width:1140px){.top{gap:.6rem}nav#links{gap:1rem;font-size:.86rem;white-space:nowrap}}
+.leader{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.35rem}
+.leader img{width:clamp(6rem,10vw,9rem);height:auto;border-radius:20%;border:2px solid var(--line)}
+.leader h3{font-size:clamp(1.45rem,2vw,2rem)}
+.leader strong{display:block;margin-top:.45rem;font-size:.94rem;line-height:1.4;color:var(--blue)}
+@media(max-width:480px){.leader{gap:.85rem}.leader strong{font-size:.85rem}}
