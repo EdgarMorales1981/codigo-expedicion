@@ -1,0 +1,15 @@
+#juegos{padding:5rem 0 2rem;background:radial-gradient(ellipse at 20% 65%,#132c51aa,transparent 63%)}
+#juegos h2{font-size:clamp(2.5rem,5vw,4rem);margin:.5rem 0 2rem}
+.gameGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.gameGrid .course{grid-template-columns:32% 1fr;gap:1rem;padding:1rem}
+.gameGrid .course-copy{min-width:0}
+.gameGrid .course-copy h3{font-size:1.35rem;line-height:1.15}
+.gameGrid .course-copy p{font-size:.96rem}
+.gameGrid .dlrow{flex-wrap:wrap;gap:.4rem}
+.gameGrid .download{padding:.7rem .85rem;font-size:.9rem;white-space:normal}
+.gameGrid small{color:#b6c7df}
+.gameGrid .preview img{display:block}
+.gameGrid button:disabled{cursor:progress}
+@media(max-width:1150px){.gameGrid{grid-template-columns:1fr 1fr}.top nav{gap:.8rem}}
+@media(max-width:780px){.gameGrid{grid-template-columns:1fr}.gameGrid .course{grid-template-columns:min(33%,155px) 1fr}}
+@media(max-width:390px){.gameGrid .course{padding:.7rem;gap:.7rem}.gameGrid .download{padding:.6rem}}

@@ -1,0 +1,17 @@
+GALERÍA DE PUZLES
+
+Juego de Edgar Morales · Soluciones Empresariales Morales Castellanos. Música original «Pavana de la mirada». Imágenes reencuadradas y animadas de Wikimedia Commons bajo CC0 1.0. El columpio de Pierre-Auguste Renoir, reproducción de Themadchopper. Catedral de Helsinki, Manster323. Zhangye, H2v5o68z. Estatua de la Libertad, AskALotl.
+https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Swing-Renoir.jpeg
+https://commons.wikimedia.org/wiki/File:Kirkko3.png
+https://commons.wikimedia.org/wiki/File:Zhangye_National_Geopark_5.jpg
+https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg
+
+RUMBO ATLAS
+
+Juego de Edgar Morales · Soluciones Empresariales Morales Castellanos. Ilustraciones promocionales y música original «Latitudes» creadas para esta presentación. Las ilustraciones recrean destinos del juego.
+
+PORTOPOP
+
+PortoPop, un juego de Edgar Morales · Soluciones Empresariales Morales Castellanos. Escenarios y rutas recreados para el juego. Nombres y ubicaciones adaptados de GeoNames (https://www.geonames.org/) bajo CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Se tradujeron y abreviaron nombres, se redondearon coordenadas y se adaptaron destinos y rutas. Banderas de flag-icons, Panayiotis Lipiridis (MIT). Motor Three.js. Cartografía de Natural Earth mediante World Atlas.
+Música original «Marea». Licencia de datos https://creativecommons.org/licenses/by/4.0/

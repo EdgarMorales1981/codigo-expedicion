@@ -28,7 +28,7 @@
   }
   window.addEventListener('scroll', onScroll, {passive:true})
   onScroll()
-  const search = $('#search'), tabs = all('.filters button'), cards=all('.course')
+  const search = $('#search'), tabs = all('.filters button'), cards=all('#educacion .course')
   let category='all'
   const normalized = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   function filter() {
@@ -98,3 +98,4 @@
   if(language)language.addEventListener('click',()=>{language.hash=location.hash})
   filter()
 })()
+
