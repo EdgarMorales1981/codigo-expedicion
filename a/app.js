@@ -78,6 +78,13 @@
   }
   document.addEventListener('htmx:afterSwap',e=>{
     if(e.detail.target!==body)return
+    const title=body.querySelector('h1#dialog-title')
+    if(title){
+      const h=document.createElement('h2')
+      h.id=title.id
+      h.textContent=title.textContent
+      title.replaceWith(h)
+    }
     reveal(e.detail.requestConfig.elt)
   })
   document.addEventListener('htmx:responseError',e=>{

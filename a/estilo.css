@@ -153,7 +153,7 @@ dialog:has(.serviceDetail),.single:has(.serviceDetail){max-width:620px}
  .courses{gap:.95rem}.course{padding:.9rem;grid-template-columns:105px 1fr;gap:1rem}.course p{font-size:.95rem}.course-copy{padding:0}.course h3{font-size:1.4rem}.dlrow{margin-top:.7rem}.dlrow small{display:none}.download{padding:.65rem .8rem}.filters button{padding:.4rem .95rem}.find{max-width:38vw}
  .callout{gap:1.2rem}.callout h2{font-size:1.94rem}
 }
-@media(max-width:795px){
+@media(max-width:880px){
  .contactLink{display:none}.buttons{gap:.6rem}.courses{grid-template-columns:1fr}.course{grid-template-columns:minmax(92px,23%) 1fr;padding:1.15rem;gap:1.3rem}.course p{font-size:1rem}.dlrow small{display:inline}.bar{align-items:flex-start;flex-direction:column}.find{max-width:100%;width:100%}.educationHead{margin:0 0 1.4rem}.educationHead h2{font-size:2.15rem}.callout{grid-template-columns:1fr}.address{justify-self:start}.intro .words{width:60%}
  .js #menu{display:grid;place-items:center;width:42px;height:42px;border-radius:.7rem;border:1px solid #2b3b56}.js #links{display:none}
  nav a:last-child{display:block}.js #links.opened{display:flex;background:#0c172b;position:absolute;top:100%;inset-inline:0;padding:1rem var(--pad);flex-direction:column;gap:0;align-items:stretch;box-shadow:0 8px 14px #0004}
@@ -183,3 +183,12 @@ dialog:has(.serviceDetail),.single:has(.serviceDetail){max-width:620px}
 .educationHead strong{color:var(--white)}
 @media(max-width:460px){.buttons .btn{flex:1 0 100%;width:100%}.buttons .icon{display:block}}
 @media(max-width:405px){.dlrow .download{font-size:.83rem;gap:.38rem;padding-inline:.55rem}}
+
+#detail h1{font:700 clamp(1.8rem,3.2vw,2.35rem)/1.12 var(--display);letter-spacing:-.045em;text-wrap:balance;margin:1rem 0;overflow-wrap:anywhere}
+.example{margin-top:1.3rem;border-top:1px solid var(--line);padding-top:1.25rem}
+.example h3{font-size:1.22rem;line-height:1.25}
+.example a{color:#8bc6ff;text-decoration:underline;text-underline-offset:.21em}
+.example p,.lesson .gameplay{margin-top:.7rem;line-height:1.55}
+.lessonText .dlrow+p{margin:1em 0 .25em}
+@media(max-width:520px){.standalone .top{flex-wrap:wrap;gap:.65rem}.standalone .top>a:last-child{font-size:.88rem}}
+@media(min-width:881px) and (max-width:1040px){.head .contactLink{display:none}.head nav a:last-child{display:block}}
