@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f6fb">
+<title>Acceso privado</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#f4f6fb;color:#172039;line-height:1.5}
+main{width:min(calc(100% - 32px),422px);border-radius:24px;border:1px solid #e0e4f0;background:white;box-shadow:0 12px 38px #20346b0d;padding:clamp(22px,6vw,36px)}
+svg{width:52px;height:52px;display:block;margin-bottom:22px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 12px;letter-spacing:-.03em}
+p{margin:0;color:#46536d;font-size:1rem}
+input,button{width:100%;display:block;border-radius:12px;font:inherit;padding:12px;min-height:50px}
+input{border:1px solid #9fa8c2;margin:8px 0 12px}button{border:0;background:#5145cd;color:white;font-weight:650;cursor:pointer}input:focus-visible,button:focus-visible{outline:3px solid #bbbcff;outline-offset:3px}
+section{margin-top:24px}label{font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#f0eeff"/><g fill="none" stroke="#5247cb" stroke-width="2.2"><rect x="13" y="21" width="22" height="17" rx="5"/><path d="M17 21v-4a7 7 0 0 1 14 0v4M24 28v4" stroke-linecap="round"/></g></svg>
+<h1 id="titulo">Abriendo tu espacio…</h1>
+<p id="estado" role="status" aria-live="polite">La página se abre directamente en este navegador.</p>
+<noscript>Activa JavaScript para abrir el enlace privado.</noscript>
+<section hidden id="panel"><label for="link">Enlace privado</label><input type="password" id="link" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Pega el enlace completo"><button type="button" id="abrir">Abrir</button></section></main>
+<script>
+(()=>{
+'use strict'
+let busy=false
+const title=document.getElementById('titulo'),msg=document.getElementById('estado'),panel=document.getElementById('panel'),field=document.getElementById('link')
+function promptLink(reason){
+ busy=false
+ title.textContent='Acceso privado'
+ msg.textContent=reason
+ panel.hidden=false
+}
+async function openLink(val){
+ if(busy)return
+ field.value=''
+ if(!window.crypto?.subtle||!window.DecompressionStream){
+   title.textContent='Actualiza tu navegador'
+   msg.textContent='Abre el enlace completo en una versión reciente de Chrome, Edge, Safari o Firefox mediante HTTPS.'
+   return
+ }
+ const raw=val.trim().split('#').pop()
+ if(!/^[a-f0-9]{64}$/i.test(raw))return promptLink('Abre el enlace original o pégalo aquí completo. Tu navegador lo procesará en este equipo.')
+ busy=true
+ panel.hidden=true
+ title.textContent='Abriendo tu espacio…'
+ msg.textContent='La página se abre directamente en este navegador.'
+ try{
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(raw.match(/../g),p=>parseInt(p,16)),'AES-GCM',false,['decrypt'])
+  const parts=await Promise.all(["datos-1.bin","datos-2.bin","datos-3.bin","datos-4.bin"].map(async name=>{
+   const r=await fetch('./'+name,{credentials:'omit',referrerPolicy:'no-referrer',mode:'same-origin',redirect:'error'})
+   if(!r.ok)throw new Error('network')
+   return r.arrayBuffer()
+  }))
+  const data=new Uint8Array(await new Blob(parts).arrayBuffer())
+  if(data.byteLength!==2089858)throw new Error('network')
+  const gzip=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),tagLength:128},key,data.subarray(12))
+  const stream=new Blob([gzip]).stream().pipeThrough(new DecompressionStream('gzip'))
+  const html=await new Response(stream).text()
+  if(!html.startsWith('<!doctype html>')) throw new Error('network')
+  document.open()
+  document.write(html)
+  document.close()
+ }catch(e){
+  if(e.name==='OperationError')promptLink('El enlace está incompleto o no corresponde a este espacio. Vuelve a copiarlo desde el mensaje original.')
+  else promptLink('No se pudo cargar la página. Revisa tu conexión y vuelve a abrir el enlace original.')
+ }
+}
+function fromAddress(){
+ const fragment=location.hash
+ if(fragment)history.replaceState(null,'',location.pathname)
+ openLink(fragment)
+}
+document.getElementById('abrir').onclick=()=>openLink(field.value)
+field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openLink(field.value)}})
+window.addEventListener('hashchange',fromAddress)
+fromAddress()
+})()
+</script>
+</body></html>
